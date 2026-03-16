@@ -1,0 +1,269 @@
+.mybets-stats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 24px;
+  margin-bottom: 24px;
+}
+.mystat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+.mystat-val {
+  font-size: 22px;
+  font-weight: 800;
+  font-family: var(--mono);
+  letter-spacing: -1px;
+}
+.mystat-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+.mystat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.bets-list { display: flex; flex-direction: column; gap: 0; }
+
+.bet-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.2s;
+}
+.bet-row:hover { border-color: var(--border-hover); }
+
+.bet-row-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.bet-row-info { flex: 1; }
+.bet-row-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+.bet-row-sub   { font-size: 12px; color: var(--muted); }
+
+.bet-row-amount {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 16px;
+  text-align: right;
+  min-width: 70px;
+}
+
+.bet-row-wrap {
+  margin-bottom: 10px;
+}
+
+.bet-row-wrap .bet-row {
+  margin-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.bet-action-panel {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  padding: 10px 18px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.bet-action-panel.claiming     { border-color: rgba(240,192,64,0.3); }
+.bet-action-panel.dispute      { border-color: rgba(232,93,58,0.3); background: rgba(232,93,58,0.05); }
+.bet-action-panel.disputed     { border-color: rgba(232,93,58,0.3); color: var(--red); }
+.bet-action-panel.resolved     { border-color: rgba(45,212,160,0.3); color: var(--green); }
+.bet-action-panel.resolved-loss{ border-color: rgba(232,93,58,0.2); color: var(--muted); }
+
+.action-hint { flex: 1; color: var(--muted); font-size: 12px; }
+
+.don-btn { flex-shrink: 0; }
+
+/* D-o-N badge on bet title */
+.don-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #000;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* D-o-N modal styles */
+.don-stakes-banner {
+  display: flex;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 18px;
+  gap: 0;
+}
+.don-stake-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.don-stake-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.don-stake-val   { font-size: 15px; font-weight: 700; font-family: var(--mono); }
+.don-stake-val.green { color: var(--green); }
+.don-stake-val.red   { color: var(--red); }
+.don-stake-divider { width: 1px; background: var(--border); margin: 0 8px; }
+
+.don-market-tabs {
+  display: flex;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 14px;
+  gap: 3px;
+}
+.don-tab {
+  flex: 1;
+  padding: 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--muted);
+  border: none;
+  background: none;
+  font-family: var(--font);
+}
+.don-tab.active { background: var(--accent); color: #000; }
+
+.don-market-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.don-market-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font);
+  transition: border-color 0.15s;
+  gap: 8px;
+}
+.don-market-option:hover   { border-color: var(--accent); }
+.don-market-option.selected{ border-color: var(--accent); background: rgba(240,192,64,0.08); }
+.don-market-title { font-size: 12px; color: var(--text); font-weight: 600; flex: 1; line-height: 1.3; }
+.don-market-odds  { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+
+.don-side-toggle {
+  display: flex;
+  gap: 8px;
+}
+.don-side {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  border: 2px solid var(--border);
+  background: var(--surface2);
+  cursor: pointer;
+  font-family: var(--mono);
+  transition: all 0.15s;
+  color: var(--muted);
+}
+.don-side.active-yes { border-color: var(--green); color: var(--green); background: rgba(45,212,160,0.1); }
+.don-side.active-no  { border-color: var(--red);   color: var(--red);   background: rgba(232,93,58,0.1); }
+
+.claiming-text { color: var(--muted); }
+.claiming-text strong { color: var(--accent); }
+
+.dispute-text { flex: 1; color: var(--text); }
+.dispute-text strong { color: var(--accent); }
+
+.dispute-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+/* Claim modal */
+.claim-instruction {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.claim-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.claim-option {
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--surface2);
+  border: 2px solid var(--border);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+.claim-option:hover { border-color: var(--accent); }
+.claim-option.selected { border-color: var(--accent); background: rgba(240,192,64,0.1); color: var(--accent); }
+
+.claim-warning {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.bets-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--muted);
+  font-size: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}

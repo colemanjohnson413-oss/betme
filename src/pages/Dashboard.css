@@ -1,0 +1,114 @@
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.stat-val {
+  font-size: 24px;
+  font-weight: 800;
+  font-family: var(--mono);
+  letter-spacing: -1px;
+  color: var(--text);
+}
+.stat-change { font-size: 12px; margin-top: 2px; color: var(--muted); }
+
+/* Incoming bet card */
+.incoming-card {
+  background: var(--surface);
+  border: 1px solid rgba(240,192,64,0.3);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 12px;
+  position: relative;
+  transition: all 0.3s;
+}
+.incoming-card.dismissed { opacity: 0; transform: translateX(40px); }
+
+.incoming-pending-badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 1px;
+  background: rgba(240,192,64,0.1);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+.incoming-from {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.mini-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #000;
+  flex-shrink: 0;
+}
+.incoming-name  { font-size: 14px; font-weight: 700; }
+.incoming-time  { font-size: 12px; color: var(--muted); margin-left: 4px; }
+
+.bet-terms {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.bet-terms strong { color: var(--accent); }
+
+.incoming-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Trending cards */
+.trending-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.trending-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+.trending-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.bet-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 3px 9px;
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+.bet-title {
+  font-size: 15px; font-weight: 700; line-height: 1.4; margin-bottom: 10px;
+}
+.bet-meta { display: flex; justify-content: space-between; align-items: center; }
+.bet-odds { font-family: var(--mono); font-size: 20px; font-weight: 500; color: var(--accent); }
+.bet-vol  { font-size: 12px; color: var(--muted); text-align: right; }
+
+.empty-state {
+  text-align: center; padding: 32px 20px;
+  color: var(--muted); font-size: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; margin-bottom: 12px;
+}
